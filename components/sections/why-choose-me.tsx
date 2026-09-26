@@ -134,7 +134,7 @@ export default function WhyChooseMe() {
           className="mb-16 text-center"
         >
           <p className="text-center text-base font-semibold leading-7 text-foreground">Why Choose Me</p>
-          <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-primary">
+          <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-snug text-primary">
             What Sets Me Apart
           </h2>
         </motion.div>

@@ -27,7 +27,7 @@ function CitySelection({ center }: { center: { lat: number; lng: number } }) {
       features: [
         {
           type: "Feature" as const,
-          properties: { name: "Lilongwe" },
+          properties: { name: "Blantyre" },
           geometry: {
             type: "Polygon" as const,
             coordinates: [coords],
@@ -86,8 +86,8 @@ function CitySelection({ center }: { center: { lat: number; lng: number } }) {
 }
 
 export default function LocationMap() {
-  // Coordinates for Lilongwe, Malawi
-  const position = { lat: -13.9626, lng: 33.7741 }; 
+  // Coordinates for Area 10, Machinjiri, Blantyre, Malawi
+  const position = { lat: -15.7861, lng: 35.0058 };
 
   return (
     <div className="h-full w-full grayscale-[0.2] dark:grayscale-[0.5] contrast-[1.1] [&_.maplibregl-ctrl-attrib]:hidden [&_.maplibregl-ctrl-logo]:hidden">

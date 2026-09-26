@@ -61,7 +61,7 @@ export default function Certifications() {
             className="mb-16 text-center"
           >
             <p className="text-center text-base font-semibold leading-7 text-foreground">Certifications</p>
-            <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-primary">
+            <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-snug text-primary">
               Professional Credentials
             </h2>
           </motion.div>
@@ -106,7 +106,7 @@ export default function Certifications() {
             className="flex-1 text-left"
           >
             <p className="text-base font-semibold leading-7 text-foreground">Certifications</p>
-            <h2 className="mt-2 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-primary mb-6">
+            <h2 className="mt-2 text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-snug text-primary mb-6">
               Professional Credentials
             </h2>
             <p className="text-muted-foreground mb-6">

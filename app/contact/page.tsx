@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Send } from "lucide-react";
+import StatusMark from "@/components/StatusMark";
 
 export default function ContactPage() {
   const [formState, setFormState] = useState({
@@ -73,9 +74,7 @@ export default function ContactPage() {
           {status === "success" ? (
             <div className="text-center py-8">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 mb-4">
-                <svg className="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                </svg>
+                <StatusMark status="done" size={32} doneColor="currentColor" className="text-green-600 dark:text-green-400" />
               </div>
               <h3 className="text-xl font-semibold mb-2">Message Sent!</h3>
               <p className="text-muted-foreground mb-6">
@@ -132,19 +131,20 @@ export default function ContactPage() {
               </div>
 
               {status === "error" && (
-                <div className="text-red-600 dark:text-red-400 text-sm py-2">
+                <div className="flex items-center gap-2 text-red-600 dark:text-red-400 text-sm py-2">
+                  <StatusMark status="failed" size={16} errorColor="currentColor" strike={false} />
                   {error}
                 </div>
               )}
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full h-12"
                 disabled={status === "loading"}
               >
                 {status === "loading" ? (
                   <>
-                    <span className="inline-block h-4 w-4 border-2 border-t-transparent border-current rounded-full animate-spin mr-2"></span>
+                    <StatusMark status="running" size={16} color="currentColor" className="mr-2" />
                     Sending...
                   </>
                 ) : (

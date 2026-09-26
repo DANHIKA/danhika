@@ -6,7 +6,7 @@ import TextHighlighter from "../fancy/text/text-highlighter";
 const PARAGRAPH = {
   content: (
     <>
-      I build <TextHighlighter highlightColor="hsl(160, 50%, 70%)">full-stack applications</TextHighlighter> with a focus on user experience and system reliability. I specialize in creating seamless integrations between frontend interfaces and backend services.
+      I build <TextHighlighter highlightColor="hsl(160, 50%, 70%)">full-stack applications</TextHighlighter> and administer the <TextHighlighter highlightColor="hsl(160, 50%, 70%)">Microsoft Power Platform</TextHighlighter>, designing enterprise systems that regulators, financial-sector clients, and internal teams can actually adopt.
     </>
   )
 };

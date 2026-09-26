@@ -5,17 +5,20 @@ import Footer from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
 import Preloader from "@/components/preloader";
+import ScrollIndicator from "@/components/scroll-indicator";
+import { HeroNavProvider } from "@/lib/hero-nav-context";
+import { sfProDisplay, sfProText } from "./fonts";
 
 export const metadata: Metadata = {
   title: "Daniel Ntandika | Portfolio",
-  description: "Showcasing my projects, skills, and experience as a software developer.",
-  keywords: ["portfolio", "software developer", "web development", "React", "TypeScript", "Next.js"],
+  description: "Business Applications Developer & Full Stack Developer building enterprise systems with JavaScript/TypeScript, React, Node.js, .NET, and the Microsoft Power Platform.",
+  keywords: ["portfolio", "business applications developer", "full stack developer", "web development", "React", "TypeScript", "Next.js", "Power Platform"],
   authors: [{ name: "Daniel Ntandika", url: "https://portfolio-vert-zeta-3zljuxqg7n.vercel.app/" }],
   creator: "Daniel Ntandika",
   publisher: "Daniel Ntandika",
   openGraph: {
     title: "Daniel Ntandika | Portfolio",
-    description: "Showcasing my projects, skills, and experience as a software developer.",
+    description: "Business Applications Developer & Full Stack Developer building enterprise systems with JavaScript/TypeScript, React, Node.js, .NET, and the Microsoft Power Platform.",
     url: "https://portfolio-vert-zeta-3zljuxqg7n.vercel.app/",
     siteName: "Daniel's Portfolio",
     images: [
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Daniel Ntandika | Portfolio",
-    description: "Showcasing my projects, skills, and experience as a software developer.",
+    description: "Business Applications Developer & Full Stack Developer building enterprise systems with JavaScript/TypeScript, React, Node.js, .NET, and the Microsoft Power Platform.",
     images: ["https://portfolio-vert-zeta-3zljuxqg7n.vercel.app/twitter-image.jpg"],
     creator: "@danhika",
   },
@@ -51,28 +54,33 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full">
+    <html lang="en" suppressHydrationWarning className={`h-full ${sfProDisplay.variable} ${sfProText.variable}`}>
       <head>
-        <style>{`@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');`}</style>
+        <style>{`@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');`}</style>
       </head>
       <body className="antialiased bg-background h-full">
         <Preloader />
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
-          <div className="w-full h-full overflow-auto page-reveal">
-            <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
-              <Header />
-              <main>
-                {children}
-              </main>
+          <HeroNavProvider>
+            {/* Header stays outside .page-reveal: that div's "revealed" state sets a
+                (visually no-op) transform, which would otherwise create a containing
+                block for this fixed-position header and break its pinning on scroll. */}
+            <Header />
+            <ScrollIndicator />
+            <div className="w-full page-reveal">
+              <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
+                <main>
+                  {children}
+                </main>
+              </div>
+              <Footer />
             </div>
-            <Footer />
-          </div>
+          </HeroNavProvider>
         </ThemeProvider>
         <Analytics />
       </body>

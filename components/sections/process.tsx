@@ -165,7 +165,7 @@ export default function Process() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-12 text-center">
             <p className="text-sm font-medium tracking-wider text-muted-foreground">Process</p>
-            <h2 className="mt-3 text-5xl font-bold tracking-tight text-primary">
+            <h2 className="mt-3 text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-snug text-primary">
               How ideas become shipped experiences
             </h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
@@ -185,7 +185,7 @@ export default function Process() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-12">
           <p className="text-center text-base font-semibold leading-7 text-foreground">Process</p>
-          <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-primary">
+          <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-snug text-primary">
             How ideas become shipped experiences
           </h2>
         </div>

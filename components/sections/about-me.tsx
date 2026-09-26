@@ -63,8 +63,8 @@ export default function AboutMe() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <p className="text-center text-base font-semibold leading-7 text-foreground">About</p>
-          <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-primary">
-            Full-stack Developer & Digital Designer
+          <h2 className="mx-auto mt-2 max-w-2xl text-center text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-snug text-primary">
+            Business Applications Developer & Full-Stack Developer
           </h2>
         </div>
         <div className="border border-border/60 bg-background/60 relative">
