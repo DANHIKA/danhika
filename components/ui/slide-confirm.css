@@ -1,14 +1,7 @@
-/* ══ Slide to confirm ══════════════════════════════════════
-   Token mapping for this project:
-   --fill-on   → hsl(var(--foreground))
-   --fill-slab → hsl(var(--card))
-   --pane-edge → hsl(var(--border))
-   --font-ui   → var(--font-onest), sans-serif             */
-
 .sld {
   box-sizing: border-box;
   font-family: var(--font-onest), sans-serif;
-  color: var(--fill-on, hsl(var(--foreground)));
+  color: var(--foreground);
 }
 
 .sld-track {
@@ -16,11 +9,11 @@
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  background: var(--fill-slab, hsl(var(--card)));
+  background: var(--card);
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
-  box-shadow: inset 0 0 0 1px hsl(var(--border));
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .sld-wash {
@@ -28,7 +21,7 @@
   left: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
   top: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
   bottom: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
-  background: var(--fill-on, hsl(var(--foreground)));
+  background: var(--foreground);
   z-index: 1;
   pointer-events: none;
 }
@@ -41,7 +34,7 @@
   font-size: 14px; /* ds-allow-hardcode: component-internal label size */
   font-weight: 500;
   letter-spacing: -0.01em; /* ds-allow-hardcode: optical tracking for 14px label */
-  color: color-mix(in srgb, var(--fill-on, hsl(var(--foreground))) 52%, var(--fill-slab, hsl(var(--card))));
+  color: color-mix(in srgb, var(--foreground) 52%, var(--card));
   pointer-events: none;
   white-space: nowrap;
 }
@@ -53,8 +46,8 @@
   height: 48px; /* ds-allow-hardcode: H - 2*PAD = 56 - 8 */
   padding: 0;
   border: 0;
-  background: var(--fill-on, hsl(var(--foreground)));
-  color: var(--fill-slab, hsl(var(--card)));
+  background: var(--foreground);
+  color: var(--card);
   cursor: grab;
   pointer-events: auto;
   transform-origin: 0% 50%;
