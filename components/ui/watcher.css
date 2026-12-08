@@ -1,0 +1,70 @@
+/* ds-allow-hardcode: watcher physics constants and CSS vars mapped to project tokens */
+.eyt {
+  width: 200px; /* ds-allow-hardcode: watcher wrapper max size */
+  height: 200px; /* ds-allow-hardcode: watcher wrapper max size */
+  display: grid;
+  place-items: center;
+}
+
+.eyt-ball {
+  width: var(--eyt-size, 100px); /* ds-allow-hardcode: size controlled by --eyt-size prop */
+  height: var(--eyt-size, 100px); /* ds-allow-hardcode: size controlled by --eyt-size prop */
+  overflow: visible;
+}
+
+.eyt-body { fill: var(--foreground); }
+.eyt-eye  { fill: var(--background); }
+
+.eyt { position: relative; }
+
+.eyt-ball[data-poke] {
+  cursor: pointer;
+  transform-origin: center;
+  transition: scale 420ms cubic-bezier(0.24, 1.34, 0.38, 1); /* ds-allow-hardcode: spring easing */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eyt-ball[data-poke]:active {
+  scale: 0.96; /* ds-allow-hardcode: press depth */
+  transition-duration: 160ms; /* ds-allow-hardcode: spring return */
+  transition-timing-function: ease;
+}
+
+.eyt-say {
+  position: absolute;
+  left: calc(50% + var(--eyt-size, 100px) * 0.36); /* ds-allow-hardcode: bubble offset */
+  top: calc(50% + var(--eyt-size, 100px) * 0.3); /* ds-allow-hardcode: bubble offset */
+  display: inline-flex;
+  align-items: center;
+  gap: 2px; /* ds-allow-hardcode: caret gap */
+  min-height: 34px; /* ds-allow-hardcode: bubble min height */
+  padding: 0 16px; /* ds-allow-hardcode: bubble padding */
+  border-radius: 6px 14px 14px 14px; /* ds-allow-hardcode: chat bubble tail radius */
+  background: var(--tint, hsl(var(--primary)));
+  box-shadow: inset 0 -1.5px 0 rgba(0,0,0,0.1); /* ds-allow-hardcode: subtle inner shadow on bubble */
+  color: #ffffff; /* ds-allow-hardcode: white text on tinted bubble */
+  font-family: var(--font-onest);
+  font-size: 13px; /* ds-allow-hardcode: chat bubble font size */
+  font-weight: 400;
+  white-space: nowrap;
+  transform-origin: top left;
+  opacity: 0;
+  scale: 0.85; /* ds-allow-hardcode: bubble appear scale */
+  pointer-events: none;
+  transition: opacity 160ms ease, scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1), background-color 220ms ease; /* ds-allow-hardcode: spring easing */
+  letter-spacing: 0em;
+}
+
+.eyt-say[data-on] { opacity: 1; scale: 1; }
+
+.eyt-caret {
+  width: 1.5px; /* ds-allow-hardcode: caret width */
+  height: 13px; /* ds-allow-hardcode: caret height */
+  border-radius: 1px; /* ds-allow-hardcode: caret corner */
+  background: var(--background);
+  animation: eyt-caret 1s steps(1) infinite; /* ds-allow-hardcode: caret blink timing */
+}
+
+@keyframes eyt-caret {
+  50% { opacity: 0; }
+}

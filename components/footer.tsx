@@ -3,15 +3,6 @@ import { ArrowUp } from "lucide-react";
 import WarmTooltip, { WarmTooltipGroup } from "@/components/WarmTooltip";
 import { locations, socialLinks } from "@/lib/contact-info";
 
-const navItems = [
-	{ name: "About", href: "/#about" },
-	{ name: "Skills", href: "/#skills" },
-	{ name: "Experience", href: "/#experience" },
-	{ name: "Projects", href: "/#projects" },
-	{ name: "Why Me", href: "/#why-choose-me" },
-	{ name: "Contact", href: "/contact" },
-];
-
 function scrollToTop() {
 	window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -19,24 +10,6 @@ function scrollToTop() {
 export default function Footer() {
 	return (
 		<footer className="border-t bg-background text-foreground">
-			{/* Nav row + wordmark */}
-			<div className="mx-auto max-w-6xl px-4 py-8 flex flex-wrap items-center justify-between gap-6">
-				<nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
-					{navItems.map((item) => (
-						<a
-							key={item.name}
-							href={item.href}
-							className="relative text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
-						>
-							{item.name}
-						</a>
-					))}
-				</nav>
-				<p className="text-2xl font-bold tracking-tight">DN</p>
-			</div>
-
-			<div className="border-t" />
-
 			{/* Socials */}
 			<div className="mx-auto max-w-6xl px-4 py-6 flex justify-end">
 				<WarmTooltipGroup delay={300}>

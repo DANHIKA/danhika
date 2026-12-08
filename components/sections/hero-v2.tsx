@@ -81,6 +81,9 @@ export default function HeroV2() {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Button size="lg" asChild className="rounded-full px-8">
+              <Link href="/services">Hire Me</Link>
+            </Button>
+            <Button size="lg" asChild className="rounded-full px-8">
               <Link href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 My Resume
               </Link>

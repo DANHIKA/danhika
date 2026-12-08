@@ -9,11 +9,12 @@ import { useHeroNav } from "@/lib/hero-nav-context";
 import { locations, socialLinks } from "@/lib/contact-info";
 
 const navItems = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Why Me", href: "#why-choose-me" },
+  { name: "About", href: "/about" },
+  { name: "Experience", href: "/experience" },
+  { name: "Projects", href: "/projects" },
+  { name: "Skills", href: "/skills" },
+  { name: "Services", href: "/services" },
+  { name: "Partners", href: "/partners" },
   { name: "Contact", href: "/contact" },
 ];
 

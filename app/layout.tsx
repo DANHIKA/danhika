@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import Footer from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
+import Footer from "@/components/footer";
+import { Watcher } from "@/components/ui/watcher";
 import Preloader from "@/components/preloader";
 import ScrollIndicator from "@/components/scroll-indicator";
 import { HeroNavProvider } from "@/lib/hero-nav-context";
-import { sfProDisplay, sfProText } from "./fonts";
+import { onest } from "./fonts";
 
 export const metadata: Metadata = {
   title: "Daniel Ntandika | Portfolio",
@@ -54,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`h-full ${sfProDisplay.variable} ${sfProText.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`h-full ${onest.variable}`}>
       <head>
         <style>{`@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');`}</style>
       </head>
@@ -73,12 +74,15 @@ export default function RootLayout({
             <Header />
             <ScrollIndicator />
             <div className="w-full page-reveal">
-              <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8">
+              <div className="relative mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24">
                 <main>
                   {children}
                 </main>
               </div>
               <Footer />
+            </div>
+            <div className="fixed bottom-6 right-6 z-50">
+              <Watcher size={64} shape="Ball" eyes="Slant" eyeHeight={1.6} />
             </div>
           </HeroNavProvider>
         </ThemeProvider>

@@ -1,0 +1,88 @@
+/* ══ Slide to confirm ══════════════════════════════════════
+   Token mapping for this project:
+   --fill-on   → hsl(var(--foreground))
+   --fill-slab → hsl(var(--card))
+   --pane-edge → hsl(var(--border))
+   --font-ui   → var(--font-onest), sans-serif             */
+
+.sld {
+  box-sizing: border-box;
+  font-family: var(--font-onest), sans-serif;
+  color: var(--fill-on, hsl(var(--foreground)));
+}
+
+.sld-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--fill-slab, hsl(var(--card)));
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
+}
+
+.sld-wash {
+  position: absolute;
+  left: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
+  top: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
+  bottom: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
+  background: var(--fill-on, hsl(var(--foreground)));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sld-say {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px; /* ds-allow-hardcode: component-internal label size */
+  font-weight: 500;
+  letter-spacing: -0.01em; /* ds-allow-hardcode: optical tracking for 14px label */
+  color: color-mix(in srgb, var(--fill-on, hsl(var(--foreground))) 52%, var(--fill-slab, hsl(var(--card))));
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sld-grip {
+  position: absolute;
+  left: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
+  top: 4px; /* ds-allow-hardcode: fixed inset matching PAD constant */
+  height: 48px; /* ds-allow-hardcode: H - 2*PAD = 56 - 8 */
+  padding: 0;
+  border: 0;
+  background: var(--fill-on, hsl(var(--foreground)));
+  color: var(--fill-slab, hsl(var(--card)));
+  cursor: grab;
+  pointer-events: auto;
+  transform-origin: 0% 50%;
+  transition: none;
+  z-index: 2;
+}
+
+.sld-track[data-held] .sld-grip {
+  cursor: grabbing;
+}
+
+.sld-arrow,
+.sld-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* ds-allow-hardcode: icon-label gap inside handle */
+  font-size: 14px; /* ds-allow-hardcode: component-internal label size */
+  font-weight: 500;
+  letter-spacing: -0.01em; /* ds-allow-hardcode: optical tracking */
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sld-done {
+    transition-duration: 160ms; /* ds-allow-hardcode: a11y motion override */
+  }
+}
